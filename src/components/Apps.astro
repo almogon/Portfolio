@@ -20,6 +20,17 @@ const t = useTranslations(lang).apps;
 // Official store badges, localized
 const appStoreBadge = { en: appStoreEn, es: appStoreEs, de: appStoreDe }[lang];
 const playStoreBadge = { en: playStoreEn, es: playStoreEs, de: playStoreDe }[lang];
+
+// Links other than the stores. A single one is shown as is; several go in a panel behind a "Links" button
+const cards = apps.map((app, index) => ({
+  app,
+  panelId: `app-links-${index}`,
+  links: [
+    { href: app.privacy, label: t.privacy, icon: 'shield' as const, external: false },
+    { href: app.support, label: t.support, icon: 'help' as const, external: false },
+    { href: app.website, label: t.website, icon: 'arrow-up-right' as const, external: true },
+  ].filter((link) => link.href),
+}));
 ---
 
 <div class="container-section section-list accent-orange">
@@ -30,7 +41,7 @@ const playStoreBadge = { en: playStoreEn, es: playStoreEs, de: playStoreDe }[lan
 
   <div class="apps-grid">
     {
-      apps.map((app) => (
+      cards.map(({ app, links, panelId }) => (
         <article class="card card-single">
           <div class="card-pane">
             <div class="app-header">
@@ -56,33 +67,46 @@ const playStoreBadge = { en: playStoreEn, es: playStoreEs, de: playStoreDe }[lan
             </ul>
 
             <div class="app-actions">
-              {app.appStore && (
-                <a class="store-badge" href={app.appStore} target="_blank" rel="noopener">
-                  <img class="badge-apple" src={appStoreBadge.src} alt={t.appStore(app.name)} height="40" />
-                </a>
-              )}
-              {app.playStore && (
-                <a class="store-badge" href={app.playStore} target="_blank" rel="noopener">
-                  <Image class:list={['badge-google', { 'badge-google-en': lang === 'en' }]} src={playStoreBadge} alt={t.playStore(app.name)} height={60} densities={[1, 2]} />
-                </a>
-              )}
-              {app.privacy && (
-                <a class="app-button" href={app.privacy}>
-                  <Icon name="shield" />
-                  <span>{t.privacy}</span>
-                </a>
-              )}
-              {app.support && (
-                <a class="app-button" href={app.support}>
-                  <Icon name="help" />
-                  <span>{t.support}</span>
-                </a>
-              )}
-              {app.website && (
-                <a class="app-button" href={app.website} target="_blank" rel="noopener">
-                  <Icon name="arrow-up-right" />
-                  <span>{t.website}</span>
-                </a>
+              <div class="app-row">
+                {app.appStore && (
+                  <a class="store-badge" href={app.appStore} target="_blank" rel="noopener">
+                    <img class="badge-apple" src={appStoreBadge.src} alt={t.appStore(app.name)} height="40" />
+                  </a>
+                )}
+                {app.playStore && (
+                  <a class="store-badge" href={app.playStore} target="_blank" rel="noopener">
+                    <Image class:list={['badge-google', { 'badge-google-en': lang === 'en' }]} src={playStoreBadge} alt={t.playStore(app.name)} height={60} densities={[1, 2]} />
+                  </a>
+                )}
+                {links.length === 1 && links.map((link) => (
+                  <a class="card-link app-link" href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener' : undefined}>
+                    <Icon name={link.icon} />
+                    {link.label}
+                  </a>
+                ))}
+                {links.length > 1 && (
+                  <div class="links-cell">
+                    <button class="card-link app-link" type="button" data-links-open aria-expanded="false" aria-controls={panelId}>
+                      <Icon name="arrow-up-right" />
+                      {t.links}
+                    </button>
+                  </div>
+                )}
+              </div>
+              {links.length > 1 && (
+                <div class="links-clip">
+                  <div class="links-panel" id={panelId} inert>
+                    {links.map((link) => (
+                      <a class="card-link app-link" href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noopener' : undefined}>
+                        <Icon name={link.icon} />
+                        {link.label}
+                      </a>
+                    ))}
+                    <button class="links-close" type="button" data-links-close aria-label={t.closeLinks}>
+                      <Icon name="close" />
+                    </button>
+                  </div>
+                </div>
               )}
             </div>
           </div>
@@ -91,6 +115,31 @@ const playStoreBadge = { en: playStoreEn, es: playStoreEs, de: playStoreDe }[lan
     }
   </div>
 </div>
+
+<script>
+  // "Links" panel of each app card: covers the store badges while it is open
+  document.querySelectorAll<HTMLElement>('.app-actions').forEach((actions) => {
+    const row = actions.querySelector<HTMLElement>('.app-row');
+    const panel = actions.querySelector<HTMLElement>('.links-panel');
+    const openButton = actions.querySelector<HTMLButtonElement>('[data-links-open]');
+    const closeButton = actions.querySelector<HTMLButtonElement>('[data-links-close]');
+    if (!row || !panel || !openButton || !closeButton) return;
+
+    const toggle = (open: boolean) => {
+      actions.classList.toggle('is-open', open);
+      openButton.setAttribute('aria-expanded', String(open));
+      row.inert = open;
+      panel.inert = !open;
+      (open ? closeButton : openButton).focus({ preventScroll: true });
+    };
+
+    openButton.addEventListener('click', () => toggle(true));
+    closeButton.addEventListener('click', () => toggle(false));
+    actions.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && actions.classList.contains('is-open')) toggle(false);
+    });
+  });
+</script>
 
 <style>
   .apps-grid {
@@ -158,19 +207,31 @@ const playStoreBadge = { en: playStoreEn, es: playStoreEs, de: playStoreDe }[lan
     color: var(--text-muted);
   }
 
-  /* Every button takes a cell the size of the Google Play badge */
   .app-actions {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, 135px);
-    align-content: start;
-    gap: 0.75rem;
+    position: relative;
     padding-top: 1rem;
     border-top: 1px solid rgb(var(--accent-rgb) / 0.2);
   }
 
+  .app-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 40px;
+  }
+
+  /* Takes the rest of the row, with the button in its center */
+  .links-cell {
+    flex: 1 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+  }
+
   .store-badge {
     display: inline-flex;
-    justify-self: start;
     height: 40px;
     line-height: 0;
     transition: transform 0.2s ease;
@@ -185,7 +246,7 @@ const playStoreBadge = { en: playStoreEn, es: playStoreEs, de: playStoreDe }[lan
     width: auto;
   }
 
-  /* The Google Play PNGs have built-in padding: crop it so the badge is 135x40, like the other buttons.
+  /* The Google Play PNGs have built-in padding: crop it so the badge is 135x40, as tall as the Apple one.
      Spanish and German: badge 646x192 in 646x250. English: badge 564x168 in 646x250. */
   .badge-google {
     height: 52px;
@@ -199,30 +260,72 @@ const playStoreBadge = { en: playStoreEn, es: playStoreEs, de: playStoreDe }[lan
     margin: -10px;
   }
 
-  .app-button {
-    display: flex;
+  .app-link {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 0.5rem;
-    height: 40px;
-    padding: 0 0.6rem;
-    border: 1px solid rgb(var(--accent-rgb) / 0.8);
-    border-radius: 6px;
-    font-size: 0.8rem;
-    font-weight: 700;
-    line-height: 1.15;
-    transition: background-color 0.2s ease, transform 0.2s ease;
+    font-size: 0.95rem;
   }
 
-  .app-button:hover {
-    background: rgb(var(--accent-rgb) / 0.12);
-    transform: translateY(-2px);
-  }
-
-  .app-button :global(svg) {
+  .app-link :global(svg) {
     flex-shrink: 0;
-    width: 18px;
-    height: 18px;
+  }
+
+  /* From the divider to the bottom edge of the card; hides the panel while it is closed */
+  .links-clip {
+    position: absolute;
+    inset: 0 calc(-1 * var(--card-padding-x)) calc(-1 * var(--card-padding-y));
+    overflow: hidden;
+    border-radius: 0 0 calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px);
+    pointer-events: none;
+  }
+
+  .links-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    gap: 0.6rem 1.5rem;
+    height: 100%;
+    padding: 0 calc(var(--card-padding-x) + 2.5rem) 0 var(--card-padding-x);
+    background: var(--background);
+    transform: translateY(100%);
+    visibility: hidden;
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s 0.35s,
+      background-color 0.3s ease;
+  }
+
+  /* Same tint as the hovered card, but opaque */
+  .card:hover .links-panel {
+    background: color-mix(in srgb, var(--accent) 6%, var(--background));
+  }
+
+  .is-open .links-panel {
+    transform: none;
+    visibility: visible;
+    pointer-events: auto;
+    /* No visibility transition: the close button must be focusable right away */
+    transition:
+      transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.3s ease;
+  }
+
+  .links-close {
+    position: absolute;
+    top: 50%;
+    right: calc(var(--card-padding-x) - 11px);
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    color: var(--text);
+    transform: translateY(-50%);
+    transition: color 0.2s ease;
+  }
+
+  .links-close:hover {
     color: var(--accent-text);
   }
 </style>
