@@ -1,0 +1,299 @@
+---
+import AppDocument from '../../../layouts/AppDocument.astro';
+import darditosIcon from '../../../assets/apps/darditos.png';
+import { appOwner } from '../../../data/apps';
+
+// Privacy policy of the Darditos app, linked from the app and from App Store Connect.
+// Keep it in step with functions/README.md in the darditos repo (what the server stores and for how long).
+const updated = '29/12/2026';
+const controller = appOwner.name;
+const email = appOwner.email;
+const mailto = `mailto:${email}?subject=Darditos`;
+---
+
+<AppDocument
+  title="Darditos · Privacidad · Privacy · Datenschutz"
+  description="Política de privacidad de la app Darditos / Privacy policy of the Darditos app / Datenschutzerklärung der App Darditos"
+  path="/apps/darditos/privacy/"
+  appName="Darditos"
+  icon={darditosIcon}
+  subtitle="Política de privacidad · Privacy policy · Datenschutzerklärung"
+  sections={[
+    { href: '#es', label: 'Español', hreflang: 'es' },
+    { href: '#en', label: 'English', hreflang: 'en' },
+    { href: '#de', label: 'Deutsch', hreflang: 'de' },
+    { href: '/apps/darditos/support/', label: 'Soporte / Support' },
+  ]}
+  updated={updated}
+  owner={controller}
+>
+  <section id="es" lang="es">
+    <h2>Política de privacidad (español)</h2>
+
+    <p>Darditos es un marcador de dardos gratuito. Se puede usar sin cuenta: en ese caso todo se queda en tu dispositivo y no recibimos ningún dato. La cuenta es opcional y solo sirve para jugar online. La app no muestra anuncios, no tiene compras, no usa herramientas de analítica y no hace seguimiento (<i>tracking</i>).</p>
+
+    <h3>1. Responsable del tratamiento</h3>
+    <div class="box">
+      <strong>{controller}</strong><br />
+      Email: <a href={mailto}>{email}</a>
+    </div>
+
+    <h3>2. Si juegas sin cuenta</h3>
+    <p>Los jugadores, las partidas, el historial, las estadísticas y los ajustes se guardan solo en tu dispositivo. Si tienes activadas las copias de seguridad del móvil, pueden incluirse en ellas, según las condiciones de Apple o Google. Se borran al desinstalar la app.</p>
+
+    <h3>3. Qué datos tratamos si creas una cuenta</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Dato</th><th>Detalle</th><th>Origen</th></tr>
+        <tr><td>Datos de Google o Apple</td><td>Email, nombre e identificador. Google puede incluir el enlace a tu foto de perfil; la app no la usa. Con Apple puedes ocultar tu email</td><td>Al entrar con Google (iPhone y Android) o con Apple (solo iPhone).</td></tr>
+        <tr><td>ID de usuario</td><td>Identificador interno aleatorio</td><td>Se genera automáticamente.</td></tr>
+        <tr><td>Apodo</td><td>El nombre que ven tus rivales</td><td>Lo eliges tú.</td></tr>
+        <tr><td>Partidas online</td><td>Opciones, tiradas, correcciones con su hora, resultado y si estás de acuerdo con las correcciones del rival</td><td>Se genera al jugar online.</td></tr>
+        <tr><td>Rivales y bloqueados</td><td>Tus 20 rivales más recientes y las personas que bloqueas, con su apodo</td><td>Se genera al jugar y al bloquear.</td></tr>
+        <tr><td>Avisos</td><td>Token de notificaciones del móvil, su idioma y los tipos de aviso que desactivas</td><td>Solo si activas las notificaciones; los tipos, si los cambias.</td></tr>
+        <tr><td>Datos técnicos</td><td>Dirección IP y tipo de dispositivo o sistema, que registra nuestro proveedor</td><td>Al conectarse la app con el servidor.</td></tr>
+      </table>
+    </div>
+    <p>Las partidas y los jugadores que guardas para jugar en local no se suben al servidor, aunque tengas cuenta. <strong>No tratamos</strong> ubicación, contactos, fotos, datos de pago ni identificadores publicitarios.</p>
+
+    <h3>4. Para qué los usamos</h3>
+    <ul>
+      <li>Crear tu cuenta, permitirte entrar y mantenerla.</li>
+      <li>Hacer funcionar las partidas online: invitaciones, plazos, resultado, historial y revancha.</li>
+      <li>Enviarte los avisos que tengas activados.</li>
+      <li>Atender denuncias y consultas, y proteger el servicio frente a abusos.</li>
+    </ul>
+    <p>No usamos los datos para publicidad, perfiles comerciales ni decisiones automatizadas, y no los vendemos.</p>
+
+    <h3>5. Quién ve tus datos</h3>
+    <ul>
+      <li>Quien juega contigo ve tu apodo y si estás jugando, has terminado o has abandonado. Cuando la partida acaba, ve también tus tiradas y tus correcciones.</li>
+      <li>Quien tenga el enlace o el código de una invitación tuya ve tu apodo y las opciones de la partida.</li>
+      <li>Nadie ve tu email ni el nombre de tu cuenta de Google o Apple.</li>
+      <li>Si bloqueas a alguien, no se lo decimos.</li>
+    </ul>
+
+    <h3>6. Denuncias</h3>
+    <p>Puedes denunciar a un rival desde la app. Se abre un correo dirigido a nosotros con su apodo y los identificadores de la denuncia; tú decides si lo envías y qué añades. Recibimos ese correo y tu dirección, y los usamos solo para revisar el caso y responderte. No le decimos quién lo ha denunciado.</p>
+
+    <h3>7. Base legal (RGPD)</h3>
+    <ul>
+      <li><strong>Ejecución del contrato</strong> (art. 6.1.b): prestar el servicio que pides, es decir, la cuenta y las partidas online.</li>
+      <li><strong>Consentimiento</strong> (art. 6.1.a): las notificaciones. Puedes retirarlo cuando quieras en los ajustes del móvil.</li>
+      <li><strong>Interés legítimo</strong> (art. 6.1.f): atender denuncias y mantener la seguridad del servicio. Puedes oponerte por motivos relacionados con tu situación particular.</li>
+    </ul>
+
+    <h3>8. Proveedores y transferencias internacionales</h3>
+    <ul>
+      <li><strong>Google (Firebase)</strong>: aloja las cuentas, los datos y el servidor, y envía los avisos, como encargado del tratamiento. La base de datos y las funciones del servidor están en la Unión Europea. El servicio de acceso (Firebase Authentication) se procesa en Estados Unidos, y otros, como el envío de avisos, pueden procesarse fuera de la UE.</li>
+      <li><strong>Apple</strong>: acceso con Apple y entrega de los avisos en iPhone.</li>
+    </ul>
+    <p>Los avisos pueden incluir apodos y el resultado de la partida. Las transferencias fuera del Espacio Económico Europeo se amparan en las garantías del RGPD que aplique cada proveedor, como el Marco de Privacidad de Datos UE-EE. UU. Cuando usas los servicios de Google o Apple, estos pueden tratar datos además según sus propias políticas: <a href="https://policies.google.com/privacy" rel="noopener">Google</a> y <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple</a>. La comunicación con el servidor va siempre cifrada.</p>
+
+    <h3>9. Cuánto tiempo los conservamos</h3>
+    <ul>
+      <li>La cuenta, el apodo, los rivales y los bloqueados: mientras exista tu cuenta.</li>
+      <li>Las partidas online terminadas: 5 días desde que acaban.</li>
+      <li>Las invitaciones sin aceptar: como máximo 7 días; las rechazadas, 24 horas.</li>
+      <li>El token de avisos: hasta que cierras sesión, borras la cuenta o deja de ser válido.</li>
+      <li>Los datos de acceso borrados pueden tardar hasta 180 días en desaparecer de los sistemas y copias de seguridad de Google. Las direcciones IP del acceso se guardan unas semanas.</li>
+      <li>Los correos que nos envíes: el tiempo necesario para atenderlos.</li>
+    </ul>
+
+    <h3>10. Tus derechos y cómo borrar tu cuenta</h3>
+    <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición escribiendo a <a href={mailto}>{email}</a>.</p>
+    <div class="box">
+      <strong>Borrar la cuenta desde la app:</strong> <em>Cuenta → Borrar cuenta</em> y confirmar. Se borran tu cuenta, tu apodo, tus listas y tus tokens de avisos. Las partidas en juego se dan por abandonadas y, en las que tu rival aún puede ver, tu apodo pasa a «Jugador eliminado». Si entras con Apple, se revoca también el acceso. Lo guardado en tu móvil para jugar en local se conserva.
+    </div>
+    <p>Si ya no tienes la app, pide el borrado por email. También puedes reclamar ante la autoridad de control: en España, la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>, o la de tu país de residencia.</p>
+
+    <h3>11. Menores</h3>
+    <p>La cuenta online es para personas de 16 años o más. Al crearla confirmas que cumples esa edad. Si crees que una persona menor de 16 años tiene una cuenta, escríbenos y la borraremos. Para jugar en local no hace falta cuenta y no recibimos datos.</p>
+
+    <h3>12. Cambios</h3>
+    <p>Si cambiamos esta política, actualizaremos la fecha de arriba y, si el cambio es importante, te avisaremos dentro de la app.</p>
+
+    <h3>13. Contacto</h3>
+    <p>Para cualquier duda sobre privacidad o soporte: <a href={mailto}>{email}</a>.</p>
+  </section>
+
+  <section id="en" lang="en">
+    <h2>Privacy policy (English)</h2>
+
+    <p>Darditos is a free darts scorer. You can use it without an account: everything then stays on your device and we receive no data. The account is optional and is only needed to play online. The app shows no ads, has no purchases, uses no analytics tools and does no tracking.</p>
+
+    <h3>1. Controller</h3>
+    <div class="box">
+      <strong>{controller}</strong><br />
+      Email: <a href={mailto}>{email}</a>
+    </div>
+
+    <h3>2. If you play without an account</h3>
+    <p>Players, matches, history, statistics and settings are stored only on your device. If phone backups are turned on, they may be included in them, under Apple's or Google's terms. They are deleted when you uninstall the app.</p>
+
+    <h3>3. Data we process if you create an account</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Data</th><th>Details</th><th>Source</th></tr>
+        <tr><td>Google or Apple data</td><td>Email, name and identifier. Google may include the link to your profile picture; the app does not use it. With Apple you can hide your email</td><td>When you sign in with Google (iPhone and Android) or Apple (iPhone only).</td></tr>
+        <tr><td>User ID</td><td>Random internal identifier</td><td>Generated automatically.</td></tr>
+        <tr><td>Nickname</td><td>The name your opponents see</td><td>You choose it.</td></tr>
+        <tr><td>Online matches</td><td>Options, throws, corrections with their time, result and whether you agree with your opponent's corrections</td><td>Generated when you play online.</td></tr>
+        <tr><td>Opponents and blocked players</td><td>Your 20 most recent opponents and the people you block, with their nicknames</td><td>Generated when you play and block.</td></tr>
+        <tr><td>Notifications</td><td>The phone's notification token, its language and the notification types you turn off</td><td>Only if you turn on notifications; the types, if you change them.</td></tr>
+        <tr><td>Technical data</td><td>IP address and type of device or system, logged by our provider</td><td>When the app connects to the server.</td></tr>
+      </table>
+    </div>
+    <p>The matches and players you save for local play are not uploaded, even if you have an account. <strong>We do not process</strong> location, contacts, photos, payment data or advertising identifiers.</p>
+
+    <h3>4. What we use it for</h3>
+    <ul>
+      <li>To create your account, let you sign in and maintain it.</li>
+      <li>To run online matches: invitations, time limits, result, history and rematch.</li>
+      <li>To send you the notifications you have turned on.</li>
+      <li>To handle reports and questions, and to protect the service against abuse.</li>
+    </ul>
+    <p>We do not use the data for advertising, commercial profiling or automated decisions, and we do not sell it.</p>
+
+    <h3>5. Who sees your data</h3>
+    <ul>
+      <li>Your opponent sees your nickname and whether you are playing, have finished or have left. Once the match is over, they also see your turns and corrections.</li>
+      <li>Anyone with the link or code of your invitation sees your nickname and the match options.</li>
+      <li>Nobody sees your email or the name on your Google or Apple account.</li>
+      <li>If you block someone, we do not tell them.</li>
+    </ul>
+
+    <h3>6. Reports</h3>
+    <p>You can report an opponent from the app. It opens an email addressed to us with their nickname and the identifiers of the report; you decide whether to send it and what to add. We receive that email and your address, and use them only to review the case and reply to you. We do not tell the person who reported them.</p>
+
+    <h3>7. Legal basis (GDPR)</h3>
+    <ul>
+      <li><strong>Performance of a contract</strong> (Art. 6(1)(b)): providing the service you ask for, meaning the account and online matches.</li>
+      <li><strong>Consent</strong> (Art. 6(1)(a)): notifications. You can withdraw it at any time in the phone's settings.</li>
+      <li><strong>Legitimate interest</strong> (Art. 6(1)(f)): handling reports and keeping the service secure. You can object on grounds relating to your particular situation.</li>
+    </ul>
+
+    <h3>8. Providers and international transfers</h3>
+    <ul>
+      <li><strong>Google (Firebase)</strong>: hosts the accounts, the data and the server, and sends the notifications, as a processor. The database and server functions are in the European Union. The sign-in service (Firebase Authentication) is processed in the United States, and others, such as sending notifications, may be processed outside the EU.</li>
+      <li><strong>Apple</strong>: Sign in with Apple and delivery of notifications on iPhone.</li>
+    </ul>
+    <p>Notifications may include nicknames and the match result. Transfers outside the European Economic Area rely on the GDPR safeguards each provider applies, such as the EU-US Data Privacy Framework. When you use Google's or Apple's services, they may also process data under their own policies: <a href="https://policies.google.com/privacy" rel="noopener">Google</a> and <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple</a>. Communication with the server is always encrypted.</p>
+
+    <h3>9. How long we keep it</h3>
+    <ul>
+      <li>Account, nickname, opponents and blocked players: as long as your account exists.</li>
+      <li>Finished online matches: 5 days after they end.</li>
+      <li>Invitations not accepted: 7 days at most; declined ones, 24 hours.</li>
+      <li>Notification token: until you sign out, delete the account or it stops being valid.</li>
+      <li>Deleted sign-in data can take up to 180 days to disappear from Google's systems and backups. Sign-in IP addresses are kept for a few weeks.</li>
+      <li>Emails you send us: as long as needed to deal with them.</li>
+    </ul>
+
+    <h3>10. Your rights and how to delete your account</h3>
+    <p>You can exercise your rights of access, rectification, erasure, restriction, portability and objection by writing to <a href={mailto}>{email}</a>.</p>
+    <div class="box">
+      <strong>Delete your account in the app:</strong> <em>Account → Delete account</em>, then confirm. Your account, nickname, lists and notification tokens are deleted. Matches in progress count as abandoned and, in those your opponent can still see, your nickname is replaced with a label for deleted players. If you sign in with Apple, that access is revoked too. What is saved on your phone for local play is kept.
+    </div>
+    <p>If you no longer have the app, request deletion by email. You can also complain to a supervisory authority: in Spain, the <a href="https://www.aepd.es" rel="noopener">AEPD</a>, or the one in your country of residence.</p>
+
+    <h3>11. Children</h3>
+    <p>The online account is for people aged 16 or over. By creating it you confirm that you meet that age. If you think someone under 16 has an account, write to us and we will delete it. Local play needs no account and we receive no data.</p>
+
+    <h3>12. Changes</h3>
+    <p>If we change this policy, we will update the date above and, if the change is important, tell you in the app.</p>
+
+    <h3>13. Contact</h3>
+    <p>For any question about privacy or support: <a href={mailto}>{email}</a>.</p>
+  </section>
+
+  <section id="de" lang="de">
+    <h2>Datenschutzerklärung (Deutsch)</h2>
+
+    <p>Darditos ist ein kostenloser Dart-Zähler. Du kannst ihn ohne Konto nutzen: Dann bleibt alles auf deinem Gerät und wir erhalten keine Daten. Das Konto ist optional und nur für Online-Spiele nötig. Die App zeigt keine Werbung, hat keine Käufe, nutzt keine Analyse-Tools und betreibt kein Tracking.</p>
+
+    <h3>1. Verantwortlicher</h3>
+    <div class="box">
+      <strong>{controller}</strong><br />
+      E-Mail: <a href={mailto}>{email}</a>
+    </div>
+
+    <h3>2. Wenn du ohne Konto spielst</h3>
+    <p>Spieler, Spiele, Verlauf, Statistiken und Einstellungen werden nur auf deinem Gerät gespeichert. Wenn Backups deines Handys aktiviert sind, können sie darin enthalten sein, gemäß den Bedingungen von Apple oder Google. Beim Deinstallieren der App werden sie gelöscht.</p>
+
+    <h3>3. Welche Daten wir verarbeiten, wenn du ein Konto erstellst</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Daten</th><th>Details</th><th>Herkunft</th></tr>
+        <tr><td>Daten von Google oder Apple</td><td>E-Mail, Name und Kennung. Google kann den Link zu deinem Profilbild mitsenden; die App nutzt es nicht. Bei Apple kannst du deine E-Mail verbergen</td><td>Bei der Anmeldung mit Google (iPhone und Android) oder Apple (nur iPhone).</td></tr>
+        <tr><td>Nutzer-ID</td><td>Zufällige interne Kennung</td><td>Wird automatisch erzeugt.</td></tr>
+        <tr><td>Spitzname</td><td>Der Name, den deine Gegner sehen</td><td>Wählst du selbst.</td></tr>
+        <tr><td>Online-Spiele</td><td>Optionen, Würfe, Korrekturen mit Uhrzeit, Ergebnis und ob du den Korrekturen deines Gegners zustimmst</td><td>Entsteht beim Online-Spielen.</td></tr>
+        <tr><td>Gegner und Blockierte</td><td>Deine 20 letzten Gegner und die Personen, die du blockierst, mit ihrem Spitznamen</td><td>Entsteht beim Spielen und Blockieren.</td></tr>
+        <tr><td>Mitteilungen</td><td>Mitteilungs-Token des Handys, seine Sprache und die Arten von Mitteilungen, die du abschaltest</td><td>Nur wenn du Mitteilungen aktivierst; die Arten, wenn du sie änderst.</td></tr>
+        <tr><td>Technische Daten</td><td>IP-Adresse und Geräte- oder Systemtyp, die unser Anbieter protokolliert</td><td>Wenn sich die App mit dem Server verbindet.</td></tr>
+      </table>
+    </div>
+    <p>Spiele und Spieler, die du für das lokale Spielen speicherst, werden nicht hochgeladen, auch nicht mit Konto. <strong>Wir verarbeiten nicht</strong>: Standort, Kontakte, Fotos, Zahlungsdaten oder Werbe-IDs.</p>
+
+    <h3>4. Wofür wir sie verwenden</h3>
+    <ul>
+      <li>Um dein Konto zu erstellen, dich anzumelden und es zu führen.</li>
+      <li>Für die Online-Spiele: Einladungen, Fristen, Ergebnis, Verlauf und Revanche.</li>
+      <li>Um dir die Mitteilungen zu schicken, die du aktiviert hast.</li>
+      <li>Um Meldungen und Anfragen zu bearbeiten und den Dienst vor Missbrauch zu schützen.</li>
+    </ul>
+    <p>Wir nutzen die Daten nicht für Werbung, kommerzielle Profile oder automatisierte Entscheidungen und verkaufen sie nicht.</p>
+
+    <h3>5. Wer deine Daten sieht</h3>
+    <ul>
+      <li>Dein Gegner sieht deinen Spitznamen und ob du spielst, fertig bist oder aufgegeben hast. Nach dem Spiel sieht er auch deine Aufnahmen und Korrekturen.</li>
+      <li>Wer den Link oder Code deiner Einladung hat, sieht deinen Spitznamen und die Spieloptionen.</li>
+      <li>Niemand sieht deine E-Mail oder den Namen deines Google- oder Apple-Kontos.</li>
+      <li>Wenn du jemanden blockierst, sagen wir es dieser Person nicht.</li>
+    </ul>
+
+    <h3>6. Meldungen</h3>
+    <p>Du kannst einen Gegner in der App melden. Dann öffnet sich eine E-Mail an uns mit seinem Spitznamen und den Kennungen der Meldung; du entscheidest, ob du sie sendest und was du ergänzt. Wir erhalten diese E-Mail und deine Adresse und nutzen sie nur, um den Fall zu prüfen und dir zu antworten. Wir sagen der gemeldeten Person nicht, wer sie gemeldet hat.</p>
+
+    <h3>7. Rechtsgrundlage (DSGVO)</h3>
+    <ul>
+      <li><strong>Vertragserfüllung</strong> (Art. 6 Abs. 1 lit. b): Bereitstellung des gewünschten Dienstes, also Konto und Online-Spiele.</li>
+      <li><strong>Einwilligung</strong> (Art. 6 Abs. 1 lit. a): Mitteilungen. Du kannst sie jederzeit in den Einstellungen deines Handys widerrufen.</li>
+      <li><strong>Berechtigtes Interesse</strong> (Art. 6 Abs. 1 lit. f): Bearbeitung von Meldungen und Sicherheit des Dienstes. Du kannst aus Gründen, die sich aus deiner besonderen Situation ergeben, widersprechen.</li>
+    </ul>
+
+    <h3>8. Anbieter und internationale Übermittlungen</h3>
+    <ul>
+      <li><strong>Google (Firebase)</strong>: hostet als Auftragsverarbeiter die Konten, die Daten und den Server und verschickt die Mitteilungen. Die Datenbank und die Serverfunktionen liegen in der Europäischen Union. Der Anmeldedienst (Firebase Authentication) wird in den USA verarbeitet; andere, etwa der Versand der Mitteilungen, können außerhalb der EU verarbeitet werden.</li>
+      <li><strong>Apple</strong>: Anmeldung mit Apple und Zustellung der Mitteilungen auf dem iPhone.</li>
+    </ul>
+    <p>Mitteilungen können Spitznamen und das Spielergebnis enthalten. Übermittlungen außerhalb des Europäischen Wirtschaftsraums stützen sich auf die Garantien der DSGVO, die der jeweilige Anbieter anwendet, etwa den EU-US-Datenschutzrahmen. Wenn du Dienste von Google oder Apple nutzt, können diese Daten zusätzlich nach ihren eigenen Richtlinien verarbeiten: <a href="https://policies.google.com/privacy" rel="noopener">Google</a> und <a href="https://www.apple.com/de/legal/privacy/" rel="noopener">Apple</a>. Die Verbindung zum Server ist immer verschlüsselt.</p>
+
+    <h3>9. Speicherdauer</h3>
+    <ul>
+      <li>Konto, Spitzname, Gegner und Blockierte: solange dein Konto besteht.</li>
+      <li>Beendete Online-Spiele: 5 Tage nach dem Ende.</li>
+      <li>Nicht angenommene Einladungen: höchstens 7 Tage; abgelehnte 24 Stunden.</li>
+      <li>Mitteilungs-Token: bis du dich abmeldest, das Konto löschst oder er ungültig wird.</li>
+      <li>Gelöschte Anmeldedaten können bis zu 180 Tage in den Systemen und Backups von Google verbleiben. IP-Adressen der Anmeldung werden einige Wochen gespeichert.</li>
+      <li>E-Mails, die du uns schickst: solange es für die Bearbeitung nötig ist.</li>
+    </ul>
+
+    <h3>10. Deine Rechte und Löschung des Kontos</h3>
+    <p>Du kannst deine Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch per E-Mail an <a href={mailto}>{email}</a> ausüben.</p>
+    <div class="box">
+      <strong>Konto in der App löschen:</strong> <em>Konto → Konto löschen</em> und bestätigen. Dein Konto, dein Spitzname, deine Listen und deine Mitteilungs-Token werden gelöscht. Laufende Spiele gelten als aufgegeben, und in Spielen, die dein Gegner noch sehen kann, wird dein Spitzname durch eine Bezeichnung für gelöschte Spieler ersetzt. Bei Anmeldung mit Apple wird auch dieser Zugriff widerrufen. Was auf deinem Handy für lokale Spiele gespeichert ist, bleibt erhalten.
+    </div>
+    <p>Wenn du die App nicht mehr hast, beantrage die Löschung per E-Mail. Du kannst dich außerdem bei einer Aufsichtsbehörde beschweren: in Deutschland bei der Behörde deines Bundeslandes, in Spanien bei der <a href="https://www.aepd.es" rel="noopener">AEPD</a> oder bei der Behörde deines Wohnsitzlandes.</p>
+
+    <h3>11. Minderjährige</h3>
+    <p>Das Online-Konto ist für Personen ab 16 Jahren. Beim Erstellen bestätigst du, dass du dieses Alter erreicht hast. Falls du glaubst, dass eine Person unter 16 Jahren ein Konto hat, schreib uns, und wir löschen es. Für lokale Spiele brauchst du kein Konto, und wir erhalten keine Daten.</p>
+
+    <h3>12. Änderungen</h3>
+    <p>Wenn wir diese Erklärung ändern, aktualisieren wir das Datum oben und informieren dich bei wichtigen Änderungen in der App.</p>
+
+    <h3>13. Kontakt</h3>
+    <p>Bei Fragen zum Datenschutz oder für Support: <a href={mailto}>{email}</a>.</p>
+  </section>
+</AppDocument>
