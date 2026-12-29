@@ -16,7 +16,6 @@ export interface App {
   icon: ImageMetadata;
   tagline: Localized;
   description: Localized;
-  status: Localized;
   platforms: string[];
   stack: string[];
   website?: string;
@@ -40,11 +39,6 @@ export const apps: App[] = [
       es: 'Los entrenadores gestionan sus equipos y jugadores, registran los partidos en directo con estadísticas por jugador y las convierten en una clasificación de temporada.',
       de: 'Trainer verwalten ihre Teams und Spieler, erfassen Spiele live mit Statistiken pro Spieler und machen daraus eine Saisonrangliste.',
     },
-    status: {
-      en: 'Available on the App Store and Google Play',
-      es: 'Disponible en App Store y Google Play',
-      de: 'Im App Store und bei Google Play erhältlich',
-    },
     platforms: ['iOS', 'Android', 'Web'],
     stack: ['Flutter', 'Supabase', 'Riverpod', 'Stripe'],
     appStore: 'https://apps.apple.com/at/app/rosterpro/id6811548276',
@@ -63,7 +57,6 @@ export const apps: App[] = [
       es: 'Lecciones cortas de A1 a B1 con ocho tipos de ejercicio, incluidos escuchar y hablar, y un Duelo semanal de XP en grupos privados de hasta 10 personas. Gratis, funciona sin conexión y se sincroniza al volver.',
       de: 'Kurze Lektionen von A1 bis B1 mit acht Übungstypen, darunter Hören und Sprechen, und ein wöchentliches XP-Duell in privaten Gruppen mit bis zu 10 Personen. Kostenlos, funktioniert offline und synchronisiert sich danach.',
     },
-    status: { en: 'Available on the App Store', es: 'Disponible en App Store', de: 'Im App Store erhältlich' },
     // Add 'Android' and the Google Play link once it is published there.
     platforms: ['iOS'],
     stack: ['Flutter', 'Supabase', 'Riverpod'],
@@ -84,14 +77,11 @@ export const apps: App[] = [
       es: 'Lleva el marcador de X01, Cricket, Reloj y cuatro juegos más, con bot, estadísticas e historial. Funciona sin conexión y sin cuenta; con una cuenta opcional se juegan partidas de X01 online por invitación.',
       de: 'Zählt die Punkte bei X01, Cricket, Rund um die Uhr und vier weiteren Spielen, mit Bot, Statistiken und Verlauf. Funktioniert offline und ohne Konto; mit einem optionalen Konto gibt es X01-Online-Spiele per Einladung.',
     },
-    // Add the App Store link once it is published.
-    status: {
-      en: 'Coming soon to the App Store',
-      es: 'Próximamente en App Store',
-      de: 'Demnächst im App Store',
-    },
-    platforms: ['iOS'],
+    platforms: ['iOS', 'Android'],
     stack: ['Flutter', 'Firebase', 'Riverpod'],
+    // The store links only work once the app is published there.
+    appStore: 'https://apps.apple.com/app/id6851755202',
+    playStore: 'https://play.google.com/store/apps/details?id=com.almogon.darditos',
     privacy: '/apps/darditos/privacy/',
     support: '/apps/darditos/support/',
   },
@@ -108,7 +98,6 @@ export const apps: App[] = [
       es: 'Busca cartas Pokémon de cualquier colección, compara su precio Near Mint más bajo en Cardmarket según el idioma de la carta y arma intercambios en los que ambas partes reciben el mismo valor.',
       de: 'Pokémon-Karten aus allen Sets suchen, den niedrigsten Near-Mint-Preis auf Cardmarket je nach Kartensprache vergleichen und Tauschgeschäfte zusammenstellen, bei denen beide Seiten den gleichen Wert erhalten.',
     },
-    status: { en: 'Available on the web', es: 'Disponible en la web', de: 'Im Web verfügbar' },
     platforms: ['Web'],
     stack: ['React', 'TypeScript', 'Vite', 'Vercel'],
     website: '/tcg-trader/',

@@ -42,14 +42,9 @@ const playStoreBadge = { en: playStoreEn, es: playStoreEs, de: playStoreDe }[lan
                 height={96}
                 densities={[1, 2]}
               />
-              <div class="app-heading">
-                <p class="card-eyebrow">{app.tagline[lang]}</p>
-                <h3 class="card-title">{app.name}</h3>
-                <p class="app-meta">
-                  <span class="status-badge">{app.status[lang]}</span>
-                  <span class="platforms">{app.platforms.join(' · ')}</span>
-                </p>
-              </div>
+              <h3 class="card-title">{app.name}</h3>
+              <p class="card-eyebrow">{app.tagline[lang]}</p>
+              <p class="platforms">{app.platforms.join(' · ')}</p>
             </div>
 
             <p class="card-text">{app.description[lang]}</p>
@@ -60,43 +55,36 @@ const playStoreBadge = { en: playStoreEn, es: playStoreEs, de: playStoreDe }[lan
               ))}
             </ul>
 
-            {(app.appStore || app.playStore) && (
-              <div class="store-badges">
-                {app.appStore && (
-                  <a class="store-badge" href={app.appStore} target="_blank" rel="noopener">
-                    <img class="badge-apple" src={appStoreBadge.src} alt={t.appStore(app.name)} height="40" />
-                  </a>
-                )}
-                {app.playStore && (
-                  <a class="store-badge" href={app.playStore} target="_blank" rel="noopener">
-                    <Image class="badge-google" src={playStoreBadge} alt={t.playStore(app.name)} height={60} densities={[1, 2]} />
-                  </a>
-                )}
-              </div>
-            )}
-
-            {(app.website || app.privacy || app.support) && (
-            <div class="app-footer">
-              {app.website && (
-                <a class="card-link app-link" href={app.website} target="_blank" rel="noopener">
-                  <Icon name="arrow-up-right" />
-                  {t.website}
+            <div class="app-actions">
+              {app.appStore && (
+                <a class="store-badge" href={app.appStore} target="_blank" rel="noopener">
+                  <img class="badge-apple" src={appStoreBadge.src} alt={t.appStore(app.name)} height="40" />
+                </a>
+              )}
+              {app.playStore && (
+                <a class="store-badge" href={app.playStore} target="_blank" rel="noopener">
+                  <Image class:list={['badge-google', { 'badge-google-en': lang === 'en' }]} src={playStoreBadge} alt={t.playStore(app.name)} height={60} densities={[1, 2]} />
                 </a>
               )}
               {app.privacy && (
-                <a class="card-link app-link" href={app.privacy}>
+                <a class="app-button" href={app.privacy}>
                   <Icon name="shield" />
-                  {t.privacy}
+                  <span>{t.privacy}</span>
                 </a>
               )}
               {app.support && (
-                <a class="card-link app-link" href={app.support}>
+                <a class="app-button" href={app.support}>
                   <Icon name="help" />
-                  {t.support}
+                  <span>{t.support}</span>
+                </a>
+              )}
+              {app.website && (
+                <a class="app-button" href={app.website} target="_blank" rel="noopener">
+                  <Icon name="arrow-up-right" />
+                  <span>{t.website}</span>
                 </a>
               )}
             </div>
-            )}
           </div>
         </article>
       ))
@@ -118,24 +106,38 @@ const playStoreBadge = { en: playStoreEn, es: playStoreEs, de: playStoreDe }[lan
     }
   }
 
+  /* Neighbouring cards share six rows (name, tagline, platforms, description, stack, buttons) so their contents line up */
+  .apps-grid .card,
   .apps-grid .card-pane {
-    height: 100%;
+    display: grid;
+    grid-row: span 6;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    row-gap: 1rem;
   }
 
   .apps-grid .card-text {
     text-align: left;
-    flex-grow: 1;
   }
 
   .app-header {
-    display: flex;
-    align-items: center;
-    gap: clamp(1rem, 2.5vw, 1.5rem);
+    display: grid;
+    grid-row: span 3;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    gap: 0.35rem clamp(1rem, 2.5vw, 1.5rem);
+  }
+
+  .app-header .card-eyebrow {
+    margin-bottom: 0;
+    hyphens: auto;
+    overflow-wrap: anywhere;
   }
 
   /* iOS-style rounded square with a thin ring in the section color */
   .app-icon {
-    flex-shrink: 0;
+    grid-row: 1 / -1;
+    align-self: start;
     width: clamp(72px, 9vw, 96px);
     height: auto;
     aspect-ratio: 1;
@@ -150,49 +152,26 @@ const playStoreBadge = { en: playStoreEn, es: playStoreEs, de: playStoreDe }[lan
     transform: rotate(-4deg) scale(1.04);
   }
 
-  .app-heading {
-    min-width: 0;
-  }
-
-  .app-heading .card-eyebrow {
-    margin-bottom: 0.25rem;
-  }
-
-  .app-meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.4rem 0.75rem;
-    margin-top: 0.5rem;
-  }
-
-  .status-badge {
-    padding: 0.15rem 0.55rem;
-    border-radius: 999px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent-text);
-    background: rgb(var(--accent-rgb) / 0.12);
-    border: 1px solid rgb(var(--accent-rgb) / 0.4);
-  }
-
   .platforms {
     font-family: var(--font-mono);
     font-size: 0.8rem;
     color: var(--text-muted);
   }
 
-  .store-badges {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+  /* Every button takes a cell the size of the Google Play badge */
+  .app-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, 135px);
+    align-content: start;
     gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(var(--accent-rgb) / 0.2);
   }
 
   .store-badge {
     display: inline-flex;
+    justify-self: start;
+    height: 40px;
     line-height: 0;
     transition: transform 0.2s ease;
   }
@@ -206,29 +185,44 @@ const playStoreBadge = { en: playStoreEn, es: playStoreEs, de: playStoreDe }[lan
     width: auto;
   }
 
-  /* The Google Play PNG has built-in padding (badge is 168 of 250 px tall): crop it to match the 40px Apple badge */
+  /* The Google Play PNGs have built-in padding: crop it so the badge is 135x40, like the other buttons.
+     Spanish and German: badge 646x192 in 646x250. English: badge 564x168 in 646x250. */
   .badge-google {
-    height: 60px;
+    height: 52px;
     width: auto;
+    max-width: none;
+    margin: -6px 0;
+  }
+
+  .badge-google-en {
+    height: 60px;
     margin: -10px;
   }
 
-  .app-footer {
+  .app-button {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid rgb(var(--accent-rgb) / 0.2);
-  }
-
-  .app-link {
-    display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.5rem;
-    font-size: 0.95rem;
+    height: 40px;
+    padding: 0 0.6rem;
+    border: 1px solid rgb(var(--accent-rgb) / 0.8);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1.15;
+    transition: background-color 0.2s ease, transform 0.2s ease;
   }
 
-  .app-link svg {
+  .app-button:hover {
+    background: rgb(var(--accent-rgb) / 0.12);
+    transform: translateY(-2px);
+  }
+
+  .app-button :global(svg) {
     flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    color: var(--accent-text);
   }
 </style>

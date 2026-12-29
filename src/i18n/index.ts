@@ -207,7 +207,7 @@ export const ui = {
       iconAlt: (name: string) => `App-Icon von ${name}`,
       stack: (name: string) => `Tech-Stack von ${name}`,
       website: 'Website',
-      privacy: 'Datenschutzerklärung',
+      privacy: 'Datenschutz\u00aderklärung',
       support: 'Support',
       appStore: (name: string) => `${name} im App Store laden`,
       playStore: (name: string) => `${name} bei Google Play herunterladen`,
