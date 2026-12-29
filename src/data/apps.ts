@@ -57,10 +57,11 @@ export const apps: App[] = [
       es: 'Lecciones cortas de A1 a B1 con ocho tipos de ejercicio, incluidos escuchar y hablar, y un Duelo semanal de XP en grupos privados de hasta 10 personas. Gratis, funciona sin conexión y se sincroniza al volver.',
       de: 'Kurze Lektionen von A1 bis B1 mit acht Übungstypen, darunter Hören und Sprechen, und ein wöchentliches XP-Duell in privaten Gruppen mit bis zu 10 Personen. Kostenlos, funktioniert offline und synchronisiert sich danach.',
     },
-    // Add 'Android' and the Google Play link once it is published there.
-    platforms: ['iOS'],
+    platforms: ['iOS', 'Android'],
     stack: ['Flutter', 'Supabase', 'Riverpod'],
     appStore: 'https://apps.apple.com/app/id6824610655',
+    // Testing opt-in page: replace it with the store listing once the app is public there.
+    playStore: 'https://play.google.com/apps/testing/com.almogon.duellum',
     privacy: '/apps/duellum/privacy/',
     support: '/apps/duellum/support/',
   },
