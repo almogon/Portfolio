@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import type { Localized } from '../i18n';
+import darditosIcon from '../assets/apps/darditos.png';
 import duellumIcon from '../assets/apps/duellum.png';
 import rosterProIcon from '../assets/apps/rosterpro.png';
 import tcgTraderIcon from '../assets/apps/tcgtrader.png';
@@ -69,6 +70,30 @@ export const apps: App[] = [
     appStore: 'https://apps.apple.com/app/id6824610655',
     privacy: '/apps/duellum/privacy/',
     support: '/apps/duellum/support/',
+  },
+  {
+    name: 'Darditos',
+    icon: darditosIcon,
+    tagline: {
+      en: 'Darts scorer, at home or online',
+      es: 'Marcador de dardos, en casa u online',
+      de: 'Dart-Zähler, zu Hause oder online',
+    },
+    description: {
+      en: 'Keeps score for X01, Cricket, Clock and four more games, with a bot, statistics and history. Works offline without an account; an optional account adds online X01 matches by invitation.',
+      es: 'Lleva el marcador de X01, Cricket, Reloj y cuatro juegos más, con bot, estadísticas e historial. Funciona sin conexión y sin cuenta; con una cuenta opcional se juegan partidas de X01 online por invitación.',
+      de: 'Zählt die Punkte bei X01, Cricket, Rund um die Uhr und vier weiteren Spielen, mit Bot, Statistiken und Verlauf. Funktioniert offline und ohne Konto; mit einem optionalen Konto gibt es X01-Online-Spiele per Einladung.',
+    },
+    // Add the App Store link once it is published.
+    status: {
+      en: 'Coming soon to the App Store',
+      es: 'Próximamente en App Store',
+      de: 'Demnächst im App Store',
+    },
+    platforms: ['iOS'],
+    stack: ['Flutter', 'Firebase', 'Riverpod'],
+    privacy: '/apps/darditos/privacy/',
+    support: '/apps/darditos/support/',
   },
   {
     name: 'TCG Trader',

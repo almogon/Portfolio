@@ -1,0 +1,148 @@
+---
+import AppDocument from '../../../layouts/AppDocument.astro';
+import darditosIcon from '../../../assets/apps/darditos.png';
+import { appOwner } from '../../../data/apps';
+
+// Support page of the Darditos app (Support URL in App Store Connect), also linked from the app.
+const email = appOwner.email;
+const mailto = `mailto:${email}?subject=Darditos`;
+---
+
+<AppDocument
+  title="Darditos · Soporte · Support"
+  description="Ayuda y contacto de la app Darditos / Help and contact for the Darditos app / Hilfe und Kontakt für die App Darditos"
+  path="/apps/darditos/support/"
+  appName="Darditos"
+  icon={darditosIcon}
+  subtitle="Soporte · Support"
+  sections={[
+    { href: '#es', label: 'Español', hreflang: 'es' },
+    { href: '#en', label: 'English', hreflang: 'en' },
+    { href: '#de', label: 'Deutsch', hreflang: 'de' },
+    { href: '/apps/darditos/privacy/', label: 'Privacidad / Privacy / Datenschutz' },
+  ]}
+  owner={appOwner.name}
+>
+  <section id="es" lang="es">
+    <h2>Soporte (español)</h2>
+
+    <div class="box">
+      <strong>¿Necesitas ayuda?</strong> Escríbeme a <a href={mailto}>{email}</a> contando qué ha pasado y, si puedes, con una captura de pantalla. Respondo lo antes posible.
+    </div>
+
+    <h3>¿Hace falta una cuenta?</h3>
+    <p>No. Todos los juegos, el historial y las estadísticas funcionan sin cuenta y sin conexión. La cuenta solo sirve para jugar online: se entra con Google o, en iPhone, también con Apple.</p>
+
+    <h3>Jugar online</h3>
+    <ul>
+      <li>Crea una invitación en <em>Partidas online</em> y manda el enlace, o enseña el código QR.</li>
+      <li>Cada uno juega por su cuenta la misma partida de X01 y gana quien use menos dardos. Hay 48 horas desde que se acepta.</li>
+      <li>Al terminar, pulsa <em>Confirmar resultado</em>. Después ya no se puede cambiar.</li>
+      <li>Las partidas online terminadas se borran a los 5 días.</li>
+    </ul>
+
+    <h3>Corregir una tirada</h3>
+    <p>Usa <em>Deshacer</em> para quitar la última. En X01 también puedes abrir la lista de tiradas y corregir cualquiera del partido en juego. En las partidas online, tu rival ve las correcciones al acabar.</p>
+
+    <h3>No me llegan los avisos</h3>
+    <p>Mira en <em>Cuenta → Notificaciones</em> que estén activados, y en los ajustes del móvil que Darditos tenga permiso.</p>
+
+    <h3>Cambiar el idioma</h3>
+    <p>La app usa el idioma del móvil. Puedes elegir español, inglés o alemán en <em>Cuenta → Idioma</em>. Los avisos llegan en el mismo idioma.</p>
+
+    <h3>He cambiado de móvil</h3>
+    <p>Las partidas y los jugadores locales están solo en el móvil donde se guardaron; la cuenta no los copia. Las partidas online sí aparecen al entrar con la misma cuenta.</p>
+
+    <h3 id="normas">Normas, denuncias y bloqueos</h3>
+    <ul>
+      <li>No se permiten apodos ofensivos, sexuales, discriminatorios o amenazantes, ni hacerse pasar por otra persona. No hay tolerancia con el contenido ofensivo ni con el acoso.</li>
+      <li>Para denunciar a un rival, usa <em>Denunciar</em> en <em>Rivales recientes</em> o en la partida, o escríbeme a <a href={mailto}>{email}</a>. Reviso las denuncias lo antes posible y elimino los apodos o las cuentas que incumplan las normas.</li>
+      <li>Con <em>Bloquear</em>, esa persona no podrá invitarte directamente.</li>
+    </ul>
+
+    <h3 id="borrar">Quiero borrar mi cuenta</h3>
+    <p>Ve a <em>Cuenta → Borrar cuenta</em> y confirma. Si ya no tienes la app, pídelo a <a href={mailto}>{email}</a> desde el correo de tu cuenta e indica tu apodo. Los datos que se borran están en la <a href="/apps/darditos/privacy/#es">política de privacidad</a>.</p>
+  </section>
+
+  <section id="en" lang="en">
+    <h2>Support (English)</h2>
+
+    <div class="box">
+      <strong>Need help?</strong> Email me at <a href={mailto}>{email}</a> with what happened and, if you can, a screenshot. I reply as soon as possible.
+    </div>
+
+    <h3>Do I need an account?</h3>
+    <p>No. All games, the history and the statistics work without an account and offline. The account is only for playing online: you sign in with Google or, on iPhone, also with Apple.</p>
+
+    <h3>Playing online</h3>
+    <ul>
+      <li>Create an invitation in <em>Online matches</em> and send the link, or show the QR code.</li>
+      <li>Each player plays the same X01 match on their own and whoever uses fewer darts wins. You have 48 hours from the moment it is accepted.</li>
+      <li>When you finish, confirm the result. It cannot be changed after that.</li>
+      <li>Finished online matches are deleted after 5 days.</li>
+    </ul>
+
+    <h3>Correcting a turn</h3>
+    <p>Use undo to remove the last one. In X01 you can also open the list of turns and correct any turn of the current leg. In online matches, your opponent sees the corrections once the match is over.</p>
+
+    <h3>I don't get notifications</h3>
+    <p>Check that they are on in the notification settings on the <em>Account</em> screen, and that Darditos has permission in your phone's settings.</p>
+
+    <h3>Changing the language</h3>
+    <p>The app uses your phone's language. You can choose Spanish, English or German in <em>Account → Language</em>. Notifications arrive in the same language.</p>
+
+    <h3>I have a new phone</h3>
+    <p>Local matches and players exist only on the phone where they were saved; the account does not copy them. Online matches do appear when you sign in with the same account.</p>
+
+    <h3 id="rules">Rules, reports and blocking</h3>
+    <ul>
+      <li>Offensive, sexual, discriminatory or threatening nicknames are not allowed, nor is impersonating someone else. There is no tolerance for objectionable content or harassment.</li>
+      <li>To report an opponent, use the report option in the list of recent opponents or in the match, or email me at <a href={mailto}>{email}</a>. I review reports as soon as possible and remove nicknames or accounts that break the rules.</li>
+      <li>If you block someone, they cannot invite you directly.</li>
+    </ul>
+
+    <h3 id="delete">I want to delete my account</h3>
+    <p>Go to <em>Account → Delete account</em> and confirm. If you no longer have the app, ask <a href={mailto}>{email}</a> from your account's email address and include your nickname. The <a href="/apps/darditos/privacy/#en">privacy policy</a> says what is deleted.</p>
+  </section>
+
+  <section id="de" lang="de">
+    <h2>Support (Deutsch)</h2>
+
+    <div class="box">
+      <strong>Brauchst du Hilfe?</strong> Schreib mir an <a href={mailto}>{email}</a>, was passiert ist, wenn möglich mit einem Screenshot. Ich antworte so schnell wie möglich.
+    </div>
+
+    <h3>Brauche ich ein Konto?</h3>
+    <p>Nein. Alle Spielarten, der Verlauf und die Statistiken funktionieren ohne Konto und offline. Das Konto brauchst du nur für Online-Spiele: Du meldest dich mit Google an, auf dem iPhone auch mit Apple.</p>
+
+    <h3>Online spielen</h3>
+    <ul>
+      <li>Erstelle unter <em>Online-Spiele</em> eine Einladung und schick den Link oder zeig den QR-Code.</li>
+      <li>Beide spielen dasselbe X01-Spiel für sich, und wer weniger Darts braucht, gewinnt. Ab der Annahme habt ihr 48 Stunden Zeit.</li>
+      <li>Bestätige am Ende das Ergebnis. Danach lässt es sich nicht mehr ändern.</li>
+      <li>Beendete Online-Spiele werden nach 5 Tagen gelöscht.</li>
+    </ul>
+
+    <h3>Eine Aufnahme korrigieren</h3>
+    <p>Mit der Rückgängig-Funktion entfernst du die letzte. Bei X01 kannst du auch die Liste der Aufnahmen öffnen und jede Aufnahme des laufenden Legs korrigieren. Bei Online-Spielen sieht dein Gegner die Korrekturen nach dem Ende.</p>
+
+    <h3>Ich bekomme keine Mitteilungen</h3>
+    <p>Prüfe auf der Seite <em>Konto</em>, ob sie aktiviert sind, und in den Einstellungen deines Handys, ob Darditos die Berechtigung hat.</p>
+
+    <h3>Sprache ändern</h3>
+    <p>Die App nutzt die Sprache deines Handys. Unter <em>Konto → Sprache</em> kannst du Spanisch, Englisch oder Deutsch wählen. Mitteilungen kommen in derselben Sprache.</p>
+
+    <h3>Ich habe ein neues Handy</h3>
+    <p>Lokale Spiele und Spieler gibt es nur auf dem Handy, auf dem sie gespeichert wurden; das Konto überträgt sie nicht. Online-Spiele erscheinen, sobald du dich mit demselben Konto anmeldest.</p>
+
+    <h3 id="regeln">Regeln, Meldungen und Blockieren</h3>
+    <ul>
+      <li>Beleidigende, sexuelle, diskriminierende oder bedrohliche Spitznamen sind nicht erlaubt, ebenso wenig, sich als andere Person auszugeben. Anstößige Inhalte und Belästigung werden nicht toleriert.</li>
+      <li>Um einen Gegner zu melden, nutze die Meldefunktion in der Liste der letzten Gegner oder im Spiel, oder schreib mir an <a href={mailto}>{email}</a>. Ich prüfe Meldungen so schnell wie möglich und entferne Spitznamen oder Konten, die gegen die Regeln verstoßen.</li>
+      <li>Wenn du jemanden blockierst, kann dich diese Person nicht mehr direkt einladen.</li>
+    </ul>
+
+    <h3 id="loeschen">Ich möchte mein Konto löschen</h3>
+    <p>Geh zu <em>Konto → Konto löschen</em> und bestätige. Wenn du die App nicht mehr hast, schreib von der E-Mail-Adresse deines Kontos an <a href={mailto}>{email}</a> und nenne deinen Spitznamen. Was gelöscht wird, steht in der <a href="/apps/darditos/privacy/#de">Datenschutzerklärung</a>.</p>
+  </section>
+</AppDocument>
