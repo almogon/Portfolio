@@ -31,14 +31,14 @@ const mailto = `mailto:${email}?subject=Darditos`;
     </div>
 
     <h3>¿Hace falta una cuenta?</h3>
-    <p>No. Todos los juegos, el historial y las estadísticas funcionan sin cuenta y sin conexión. La cuenta solo sirve para jugar online: se entra con Google o, en iPhone, también con Apple.</p>
+    <p>No para jugar: todos los juegos locales funcionan sin cuenta y sin conexión. La cuenta sirve para jugar online, comprar y guardar una copia del historial: se entra con Google o, en iPhone, también con Apple.</p>
 
     <h3>Jugar online</h3>
     <ul>
-      <li>Crea una invitación en <em>Partidas online</em> y manda el enlace, o enseña el código QR.</li>
+      <li>Con la versión Completa, crea una invitación en <em>Partidas online</em> y manda el enlace, o enseña el código QR. Aceptar una invitación es gratis.</li>
       <li>Cada uno juega por su cuenta la misma partida de X01 y gana quien use menos dardos. Hay 48 horas desde que se acepta.</li>
       <li>Al terminar, pulsa <em>Confirmar resultado</em>. Después ya no se puede cambiar.</li>
-      <li>Las partidas online terminadas se borran a los 5 días.</li>
+      <li>Las partidas online terminadas se borran a los 5 días. Con Básica o Completa, las confirmadas quedan en tu historial.</li>
     </ul>
 
     <h3>Corregir una tirada</h3>
@@ -51,7 +51,14 @@ const mailto = `mailto:${email}?subject=Darditos`;
     <p>La app usa el idioma del móvil. Puedes elegir español, inglés o alemán en <em>Cuenta → Idioma</em>. Los avisos llegan en el mismo idioma.</p>
 
     <h3>He cambiado de móvil</h3>
-    <p>Las partidas y los jugadores locales están solo en el móvil donde se guardaron; la cuenta no los copia. Las partidas online sí aparecen al entrar con la misma cuenta.</p>
+    <p>Con Básica o Completa, tus partidas y tus jugadores aparecen al entrar con la misma cuenta. Sin esas compras, están solo en el móvil donde se guardaron. Las partidas online aparecen siempre al entrar con la misma cuenta.</p>
+
+    <h3 id="compras">Compras y anuncios</h3>
+    <ul>
+      <li>Cualquier compra quita los anuncios. Si siguen saliendo, entra con la cuenta con la que compraste o pulsa <em>Restaurar compra</em> en la pantalla de compra.</li>
+      <li>Los reembolsos los gestiona la tienda: Apple o Google.</li>
+      <li>Para cambiar tu consentimiento, ve a <em>Cuenta → Privacidad de los anuncios</em>. Sale solo donde es obligatorio.</li>
+    </ul>
 
     <h3 id="normas">Normas, denuncias y bloqueos</h3>
     <ul>
@@ -72,14 +79,14 @@ const mailto = `mailto:${email}?subject=Darditos`;
     </div>
 
     <h3>Do I need an account?</h3>
-    <p>No. All games, the history and the statistics work without an account and offline. The account is only for playing online: you sign in with Google or, on iPhone, also with Apple.</p>
+    <p>Not to play: all local games work without an account and offline. The account is for playing online, buying and keeping a backup of your history: you sign in with Google or, on iPhone, also with Apple.</p>
 
     <h3>Playing online</h3>
     <ul>
-      <li>Create an invitation in <em>Online matches</em> and send the link, or show the QR code.</li>
+      <li>With the Full version, create an invitation in <em>Online matches</em> and send the link, or show the QR code. Accepting an invitation is free.</li>
       <li>Each player plays the same X01 match on their own and whoever uses fewer darts wins. You have 48 hours from the moment it is accepted.</li>
       <li>When you finish, confirm the result. It cannot be changed after that.</li>
-      <li>Finished online matches are deleted after 5 days.</li>
+      <li>Finished online matches are deleted after 5 days. With Basic or Full, confirmed ones stay in your history.</li>
     </ul>
 
     <h3>Correcting a turn</h3>
@@ -92,7 +99,14 @@ const mailto = `mailto:${email}?subject=Darditos`;
     <p>The app uses your phone's language. You can choose Spanish, English or German in <em>Account → Language</em>. Notifications arrive in the same language.</p>
 
     <h3>I have a new phone</h3>
-    <p>Local matches and players exist only on the phone where they were saved; the account does not copy them. Online matches do appear when you sign in with the same account.</p>
+    <p>With Basic or Full, your matches and players appear when you sign in with the same account. Without those purchases, they exist only on the phone where they were saved. Online matches always appear when you sign in with the same account.</p>
+
+    <h3 id="purchases">Purchases and ads</h3>
+    <ul>
+      <li>Any purchase removes the ads. If you still see them, sign in with the account you bought with or tap <em>Restore purchase</em> on the purchase screen.</li>
+      <li>Refunds are handled by the store: Apple or Google.</li>
+      <li>To change your consent, go to <em>Account → Ad privacy</em>. It only appears where it is required.</li>
+    </ul>
 
     <h3 id="rules">Rules, reports and blocking</h3>
     <ul>
@@ -113,14 +127,14 @@ const mailto = `mailto:${email}?subject=Darditos`;
     </div>
 
     <h3>Brauche ich ein Konto?</h3>
-    <p>Nein. Alle Spielarten, der Verlauf und die Statistiken funktionieren ohne Konto und offline. Das Konto brauchst du nur für Online-Spiele: Du meldest dich mit Google an, auf dem iPhone auch mit Apple.</p>
+    <p>Zum Spielen nicht: Alle lokalen Spielarten funktionieren ohne Konto und offline. Das Konto brauchst du für Online-Spiele, Käufe und die Sicherung deines Verlaufs: Du meldest dich mit Google an, auf dem iPhone auch mit Apple.</p>
 
     <h3>Online spielen</h3>
     <ul>
-      <li>Erstelle unter <em>Online-Spiele</em> eine Einladung und schick den Link oder zeig den QR-Code.</li>
+      <li>Erstelle mit der Vollversion unter <em>Online-Spiele</em> eine Einladung und schick den Link oder zeig den QR-Code. Eine Einladung anzunehmen ist kostenlos.</li>
       <li>Beide spielen dasselbe X01-Spiel für sich, und wer weniger Darts braucht, gewinnt. Ab der Annahme habt ihr 48 Stunden Zeit.</li>
       <li>Bestätige am Ende das Ergebnis. Danach lässt es sich nicht mehr ändern.</li>
-      <li>Beendete Online-Spiele werden nach 5 Tagen gelöscht.</li>
+      <li>Beendete Online-Spiele werden nach 5 Tagen gelöscht. Mit Basis oder der Vollversion bleiben bestätigte Spiele in deinem Verlauf.</li>
     </ul>
 
     <h3>Eine Aufnahme korrigieren</h3>
@@ -133,7 +147,14 @@ const mailto = `mailto:${email}?subject=Darditos`;
     <p>Die App nutzt die Sprache deines Handys. Unter <em>Konto → Sprache</em> kannst du Spanisch, Englisch oder Deutsch wählen. Mitteilungen kommen in derselben Sprache.</p>
 
     <h3>Ich habe ein neues Handy</h3>
-    <p>Lokale Spiele und Spieler gibt es nur auf dem Handy, auf dem sie gespeichert wurden; das Konto überträgt sie nicht. Online-Spiele erscheinen, sobald du dich mit demselben Konto anmeldest.</p>
+    <p>Mit Basis oder der Vollversion erscheinen deine Spiele und Spieler, sobald du dich mit demselben Konto anmeldest. Ohne diese Käufe gibt es sie nur auf dem Handy, auf dem sie gespeichert wurden. Online-Spiele erscheinen immer, sobald du dich mit demselben Konto anmeldest.</p>
+
+    <h3 id="kaeufe">Käufe und Werbung</h3>
+    <ul>
+      <li>Jeder Kauf entfernt die Werbung. Wenn du sie weiterhin siehst, melde dich mit dem Konto an, mit dem du gekauft hast, oder tippe auf der Kaufseite auf <em>Kauf wiederherstellen</em>.</li>
+      <li>Erstattungen übernimmt der Store: Apple oder Google.</li>
+      <li>Deine Einwilligung änderst du unter <em>Konto → Werbung und Datenschutz</em>. Die Option erscheint nur, wo sie vorgeschrieben ist.</li>
+    </ul>
 
     <h3 id="regeln">Regeln, Meldungen und Blockieren</h3>
     <ul>
