@@ -5,7 +5,7 @@ import { appOwner } from '../../../data/apps';
 
 // Privacy policy of the Duellum app (iOS and Android), linked from both stores.
 // Source of truth for the text: duellum/docs/release/privacidad.html; keep both in sync.
-const updated = '25/12/2026';
+const updated = '02/01/2027';
 const controller = appOwner.name;
 const email = appOwner.email;
 ---
@@ -31,7 +31,7 @@ const email = appOwner.email;
   <section id="es" lang="es">
   <h2>Política de privacidad (español)</h2>
 
-  <p>Duellum es una app gratuita para aprender alemán o español (niveles A1 a B1) en iPhone y Android, sola o en un grupo privado. No muestra anuncios, no tiene compras dentro de la app, no usa herramientas de analítica y no hace seguimiento (tracking) de ningún tipo.</p>
+  <p>Duellum es una app gratuita para aprender idiomas (niveles A1 a B1) en iPhone y Android, sola o en un grupo privado. No muestra anuncios, no tiene compras dentro de la app, no usa herramientas de analítica y no hace seguimiento (tracking) de ningún tipo.</p>
 
   <h3>1. Responsable del tratamiento</h3>
   <div class="box">
@@ -50,10 +50,11 @@ const email = appOwner.email;
     <tr><td>Progreso de aprendizaje</td><td>Curso, XP, racha, lecciones y unidad, objetivo diario, corazones, gemas, errores para repasar y test de nivel</td><td>Se genera al usar la app.</td></tr>
     <tr><td>Grupo y juego</td><td>Grupo y su nombre, retos, penalizaciones y apodos (de una lista cerrada)</td><td>Se genera al usar los grupos.</td></tr>
     <tr><td>Denuncias y bloqueos</td><td>Ver el apartado 5</td><td>Al usar las funciones de moderación.</td></tr>
+    <tr><td>Problemas reportados</td><td>Ver el apartado 5</td><td>Al usar «Reportar un problema».</td></tr>
     <tr><td>Aceptación de las condiciones</td><td>Fecha y versión aceptada</td><td>Al aceptar las condiciones de uso.</td></tr>
     <tr><td>Datos de notificaciones</td><td>Token de notificaciones de Apple o de Google (Firebase) e identificador del dispositivo</td><td>Solo si activas las notificaciones.</td></tr>
   </table></div>
-  <p>No tratamos: ubicación, contactos, datos de pago, identificadores publicitarios ni datos de uso con fines de analítica. Tampoco accedemos a tus fotos ni guardamos grabaciones de voz (ver apartado 8).</p>
+  <p>No tratamos: ubicación, contactos, datos de pago, identificadores publicitarios ni datos de uso con fines de analítica. Tampoco guardamos grabaciones de voz (ver apartado 8). De tus fotos solo recibimos la que elijas al reportar un problema (ver apartado 5).</p>
 
   <h3>3. Para qué los usamos</h3>
   <ul>
@@ -63,30 +64,33 @@ const email = appOwner.email;
     <li>Enviarte por email el código para confirmar tu cuenta o para restablecer la contraseña.</li>
     <li>Enviarte avisos del Duelo y de los retos. Los recordatorios diarios de práctica se programan en tu propio dispositivo. Puedes desactivarlos en Perfil → Notificaciones.</li>
     <li>Moderar la app: revisar denuncias, aplicar bloqueos y hacer cumplir las condiciones de uso.</li>
+    <li>Revisar los problemas que nos cuentas y corregir la app y sus contenidos.</li>
   </ul>
   <p>No usamos los datos para publicidad, perfiles comerciales ni decisiones automatizadas, y no los vendemos.</p>
 
   <h3>4. Quién ve tus datos</h3>
   <p>Los grupos son privados: solo se entra con un código de invitación y tienen como máximo 10 personas. Quien tenga el código puede unirse, así que compártelo solo con quien quieras. Las personas de tu grupo ven tu nombre visible, tu racha, tu XP, tu unidad y progreso, tus retos y penalizaciones y tu apodo. No ven tu email. Si no estás en un grupo, ninguna otra persona usuaria ve estos datos.</p>
 
-  <h3>5. Denuncias y bloqueos</h3>
+  <h3>5. Denuncias, bloqueos y problemas reportados</h3>
   <ul>
     <li>Puedes denunciar a una persona de tu grupo eligiendo un motivo y, si quieres, añadiendo un texto de hasta 500 caracteres. Guardamos quién denuncia, a quién, el nombre visible de la persona denunciada, el nombre del grupo, el motivo, el texto y la fecha, y recibimos un aviso por email.</li>
     <li>La persona denunciada no sabe quién la ha denunciado.</li>
     <li>Si bloqueas a alguien, guardamos el bloqueo y el nombre visible de la persona bloqueada, para mostrarlo en tu lista y para que no volváis a coincidir en un grupo.</li>
     <li>También puedes salir del grupo, y quien lo administra puede expulsar a otras personas.</li>
+    <li>También puedes contarnos un problema de la app desde Perfil → Reportar un problema. Guardamos tu ID de usuario, el tipo de problema, el texto que escribes (hasta 1000 caracteres), el curso, la versión de la app, el sistema (iOS o Android) y la fecha, y recibimos un aviso por email. No incluyas datos personales en el texto.</li>
+    <li>Si quieres, puedes adjuntar una foto de tu galería. La app solo recibe la que elijas y le quita los metadatos, como la ubicación, antes de enviarla. Se guarda en un almacén privado de Supabase y el aviso por email lleva un enlace para verla que caduca a los 7 días. Procura que no aparezcan datos de otras personas.</li>
   </ul>
 
   <h3>6. Base legal (RGPD)</h3>
   <ul>
     <li>Ejecución del contrato (art. 6.1.b RGPD): prestar el servicio que pides al usar la app (cuenta, progreso, grupos, Duelo, retos, notificaciones que actives).</li>
-    <li>Interés legítimo (art. 6.1.f RGPD): la moderación (denuncias, bloqueos y expulsiones) para proteger a las personas usuarias y hacer cumplir las condiciones; poder acreditar que las aceptaste; y la seguridad básica del servicio (por ejemplo, registros técnicos del proveedor para evitar abusos). Puedes oponerte a estos tratamientos por motivos relacionados con tu situación particular.</li>
+    <li>Interés legítimo (art. 6.1.f RGPD): la moderación (denuncias, bloqueos y expulsiones) para proteger a las personas usuarias y hacer cumplir las condiciones; la revisión de los problemas que reportas, para corregir la app; poder acreditar que las aceptaste; y la seguridad básica del servicio (por ejemplo, registros técnicos del proveedor para evitar abusos). Puedes oponerte a estos tratamientos por motivos relacionados con tu situación particular.</li>
   </ul>
 
   <h3>7. Proveedores y transferencias internacionales</h3>
   <ul>
     <li>Supabase (Supabase, Inc., EE. UU.): aloja las cuentas y los datos como encargado del tratamiento, con un acuerdo de tratamiento de datos (DPA). Región del servidor: eu-west-1 (Irlanda, UE).</li>
-    <li>Resend: envía los emails con los códigos de alta y de contraseña, y el aviso de las denuncias que recibimos.</li>
+    <li>Resend: envía los emails con los códigos de alta y de contraseña, y el aviso de las denuncias y de los problemas reportados que recibimos.</li>
     <li>Apple: inicio de sesión con Apple, notificaciones push en iPhone (APNs) y reconocimiento de voz en iOS.</li>
     <li>Google: inicio de sesión con Google, notificaciones push en Android (Firebase Cloud Messaging) y, normalmente, el reconocimiento de voz en Android.</li>
   </ul>
@@ -107,6 +111,8 @@ const email = appOwner.email;
   <ul>
     <li>Los datos de la cuenta y el progreso, mientras tu cuenta exista. Si la eliminas, se borran de forma inmediata.</li>
     <li>Las denuncias que hayas hecho se conservan sin tu identificador. Las denuncias sobre ti se eliminan al borrar tu cuenta. La copia del aviso que recibimos por email no se borra automáticamente.</li>
+    <li>Si eliminas la cuenta, los problemas que hayas reportado se conservan sin tu identificador. La copia del aviso que recibimos por email, que incluye tu ID de usuario, no se borra automáticamente.</li>
+    <li>Las fotos adjuntas a un problema se borran automáticamente a los 30 días. Si eliminas la cuenta antes, se borran en la siguiente limpieza diaria.</li>
     <li>El token de notificaciones se borra de nuestro servidor al cerrar sesión, al desactivar las notificaciones o al eliminar la cuenta.</li>
     <li>Los datos guardados en tu dispositivo se borran al eliminar la cuenta o al desinstalar la app.</li>
     <li>Si el proveedor conserva copias de seguridad automáticas, los datos borrados desaparecen de ellas cuando se sustituyen, según los plazos de retención de Supabase.</li>
@@ -133,7 +139,7 @@ const email = appOwner.email;
   <section id="de" lang="de">
   <h2>Datenschutzerklärung (Deutsch)</h2>
 
-  <p>Duellum ist eine kostenlose App zum Deutsch- oder Spanischlernen (Niveau A1 bis B1) für iPhone und Android, allein oder in einer privaten Gruppe. Die App zeigt keine Werbung, hat keine In-App-Käufe, nutzt keine Analyse-Tools und betreibt keinerlei Tracking.</p>
+  <p>Duellum ist eine kostenlose App zum Sprachenlernen (Niveau A1 bis B1) für iPhone und Android, allein oder in einer privaten Gruppe. Die App zeigt keine Werbung, hat keine In-App-Käufe, nutzt keine Analyse-Tools und betreibt keinerlei Tracking.</p>
 
   <h3>1. Verantwortlicher</h3>
   <div class="box">
@@ -152,10 +158,11 @@ const email = appOwner.email;
     <tr><td>Lernfortschritt</td><td>Kurs, XP, Streak, Lektionen und Einheit, Tagesziel, Herzen, Edelsteine, Fehler zum Wiederholen und Einstufungstest</td><td>Entsteht bei der Nutzung der App.</td></tr>
     <tr><td>Gruppe und Spiel</td><td>Gruppe und Gruppenname, Herausforderungen, Strafen und Spitznamen (aus einer festen Liste)</td><td>Entsteht bei der Nutzung der Gruppen.</td></tr>
     <tr><td>Meldungen und Blockierungen</td><td>Siehe Abschnitt 5</td><td>Wenn du die Moderationsfunktionen nutzt.</td></tr>
+    <tr><td>Gemeldete Probleme</td><td>Siehe Abschnitt 5</td><td>Wenn du „Problem melden“ nutzt.</td></tr>
     <tr><td>Zustimmung zu den Bedingungen</td><td>Datum und akzeptierte Version</td><td>Wenn du die Nutzungsbedingungen akzeptierst.</td></tr>
     <tr><td>Benachrichtigungsdaten</td><td>Benachrichtigungstoken von Apple oder Google (Firebase) und Gerätekennung</td><td>Nur wenn du Benachrichtigungen aktivierst.</td></tr>
   </table></div>
-  <p>Wir verarbeiten nicht: Standort, Kontakte, Zahlungsdaten, Werbe-IDs oder Nutzungsdaten zu Analysezwecken. Wir greifen auch nicht auf deine Fotos zu und speichern keine Sprachaufnahmen (siehe Abschnitt 8).</p>
+  <p>Wir verarbeiten nicht: Standort, Kontakte, Zahlungsdaten, Werbe-IDs oder Nutzungsdaten zu Analysezwecken. Wir speichern auch keine Sprachaufnahmen (siehe Abschnitt 8). Von deinen Fotos erhalten wir nur das, das du beim Melden eines Problems auswählst (siehe Abschnitt 5).</p>
 
   <h3>3. Wofür wir sie verwenden</h3>
   <ul>
@@ -165,30 +172,33 @@ const email = appOwner.email;
     <li>Um dir per E-Mail den Code zur Bestätigung deines Kontos oder zum Zurücksetzen des Passworts zu schicken.</li>
     <li>Um dir Hinweise zum Duell und zu Herausforderungen zu senden. Die täglichen Übungserinnerungen werden direkt auf deinem Gerät geplant. Du kannst sie unter Profil → Benachrichtigungen deaktivieren.</li>
     <li>Für die Moderation: Meldungen prüfen, Blockierungen anwenden und die Nutzungsbedingungen durchsetzen.</li>
+    <li>Um die Probleme zu prüfen, die du uns meldest, und die App und ihre Inhalte zu verbessern.</li>
   </ul>
   <p>Wir nutzen die Daten nicht für Werbung, kommerzielle Profile oder automatisierte Entscheidungen und verkaufen sie nicht.</p>
 
   <h3>4. Wer deine Daten sieht</h3>
   <p>Gruppen sind privat: Man kommt nur mit einem Einladungscode hinein, und sie haben höchstens 10 Personen. Wer den Code hat, kann beitreten, also gib ihn nur an Personen weiter, die du dabeihaben möchtest. Die Personen in deiner Gruppe sehen deinen Anzeigenamen, deinen Streak, deine XP, deine Einheit und deinen Fortschritt, deine Herausforderungen und Strafen und deinen Spitznamen. Deine E-Mail-Adresse sehen sie nicht. Wenn du in keiner Gruppe bist, sieht keine andere nutzende Person diese Daten.</p>
 
-  <h3>5. Meldungen und Blockierungen</h3>
+  <h3>5. Meldungen, Blockierungen und gemeldete Probleme</h3>
   <ul>
     <li>Du kannst eine Person aus deiner Gruppe melden, indem du einen Grund wählst und, wenn du möchtest, einen Text mit bis zu 500 Zeichen ergänzt. Wir speichern, wer wen meldet, den Anzeigenamen der gemeldeten Person, den Gruppennamen, den Grund, den Text und das Datum, und erhalten einen Hinweis per E-Mail.</li>
     <li>Die gemeldete Person erfährt nicht, wer sie gemeldet hat.</li>
     <li>Wenn du jemanden blockierst, speichern wir die Blockierung und den Anzeigenamen der blockierten Person, um ihn in deiner Liste zu zeigen und damit ihr nicht wieder in derselben Gruppe seid.</li>
     <li>Du kannst außerdem die Gruppe verlassen, und wer sie verwaltet, kann andere Personen entfernen.</li>
+    <li>Du kannst uns außerdem unter Profil → Problem melden ein Problem mit der App mitteilen. Wir speichern deine Nutzer-ID, die Art des Problems, deinen Text (bis zu 1000 Zeichen), den Kurs, die App-Version, das System (iOS oder Android) und das Datum und erhalten einen Hinweis per E-Mail. Gib im Text keine personenbezogenen Daten an.</li>
+    <li>Wenn du möchtest, kannst du ein Foto aus deiner Galerie anhängen. Die App erhält nur das ausgewählte Foto und entfernt vor dem Senden die Metadaten, etwa den Standort. Es wird in einem privaten Speicher bei Supabase abgelegt, und der Hinweis per E-Mail enthält einen Link zum Foto, der nach 7 Tagen abläuft. Achte darauf, dass keine Daten anderer Personen zu sehen sind.</li>
   </ul>
 
   <h3>6. Rechtsgrundlage (DSGVO)</h3>
   <ul>
     <li>Vertragserfüllung (Art. 6 Abs. 1 lit. b DSGVO): Bereitstellung des Dienstes, den du durch die Nutzung der App anforderst (Konto, Fortschritt, Gruppen, Duell, Herausforderungen, von dir aktivierte Benachrichtigungen).</li>
-    <li>Berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO): die Moderation (Meldungen, Blockierungen und Entfernungen), um die Nutzenden zu schützen und die Bedingungen durchzusetzen; der Nachweis, dass du sie akzeptiert hast; und die grundlegende Sicherheit des Dienstes (z. B. technische Protokolle des Anbieters zur Missbrauchsabwehr). Du kannst diesen Verarbeitungen aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben.</li>
+    <li>Berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO): die Moderation (Meldungen, Blockierungen und Entfernungen), um die Nutzenden zu schützen und die Bedingungen durchzusetzen; die Prüfung der von dir gemeldeten Probleme, um die App zu verbessern; der Nachweis, dass du sie akzeptiert hast; und die grundlegende Sicherheit des Dienstes (z. B. technische Protokolle des Anbieters zur Missbrauchsabwehr). Du kannst diesen Verarbeitungen aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben.</li>
   </ul>
 
   <h3>7. Anbieter und internationale Übermittlungen</h3>
   <ul>
     <li>Supabase (Supabase, Inc., USA): speichert Konten und Daten als Auftragsverarbeiter auf Grundlage eines Auftragsverarbeitungsvertrags (DPA). Serverregion: eu-west-1 (Irland, EU).</li>
-    <li>Resend: versendet die E-Mails mit den Codes für Registrierung und Passwort sowie den Hinweis auf Meldungen, den wir erhalten.</li>
+    <li>Resend: versendet die E-Mails mit den Codes für Registrierung und Passwort sowie die Hinweise auf Meldungen und gemeldete Probleme, die wir erhalten.</li>
     <li>Apple: Anmeldung mit Apple, Push-Benachrichtigungen auf dem iPhone (APNs) und Spracherkennung unter iOS.</li>
     <li>Google: Anmeldung mit Google, Push-Benachrichtigungen unter Android (Firebase Cloud Messaging) und in der Regel die Spracherkennung unter Android.</li>
   </ul>
@@ -209,6 +219,8 @@ const email = appOwner.email;
   <ul>
     <li>Kontodaten und Fortschritt: so lange dein Konto besteht. Wenn du es löschst, werden sie sofort gelöscht.</li>
     <li>Meldungen, die du abgegeben hast, bleiben ohne deine Kennung gespeichert. Meldungen über dich werden beim Löschen deines Kontos entfernt. Die Kopie des Hinweises, den wir per E-Mail erhalten, wird nicht automatisch gelöscht.</li>
+    <li>Wenn du dein Konto löschst, bleiben die von dir gemeldeten Probleme ohne deine Kennung gespeichert. Die Kopie des Hinweises, den wir per E-Mail erhalten und der deine Nutzer-ID enthält, wird nicht automatisch gelöscht.</li>
+    <li>An eine Problemmeldung angehängte Fotos werden nach 30 Tagen automatisch gelöscht. Wenn du dein Konto vorher löschst, werden sie bei der nächsten täglichen Bereinigung entfernt.</li>
     <li>Das Benachrichtigungstoken wird beim Abmelden, beim Deaktivieren der Benachrichtigungen oder beim Löschen des Kontos von unserem Server gelöscht.</li>
     <li>Auf deinem Gerät gespeicherte Daten werden beim Löschen des Kontos oder beim Deinstallieren der App entfernt.</li>
     <li>Falls der Anbieter automatische Backups aufbewahrt, verschwinden gelöschte Daten daraus, sobald diese ersetzt werden, gemäß den Aufbewahrungsfristen von Supabase.</li>
@@ -238,13 +250,14 @@ const email = appOwner.email;
   <ul>
     <li><strong>Controller:</strong> {controller}, <a href={`mailto:${email}`}>{email}</a>.</li>
     <li><strong>The app:</strong> free, for iPhone and Android, with open sign-up (email and password, Google, or Apple on iPhone only). Minimum age 16. No ads, no in-app purchases, no analytics, no tracking.</li>
-    <li><strong>Data:</strong> account email, hashed password, data received from Google or Apple (email, name, identifier; Google may include your profile photo in the account metadata, the app does not use it), user ID, display name, learning progress, group data (group name, challenges, penalties, preset nicknames), reports and blocks, date and version of the accepted terms and, if notifications are on, a push token and device identifier. Never sold.</li>
+    <li><strong>Data:</strong> account email, hashed password, data received from Google or Apple (email, name, identifier; Google may include your profile photo in the account metadata, the app does not use it), user ID, display name, learning progress, group data (group name, challenges, penalties, preset nicknames), reports and blocks, problems you report about the app, date and version of the accepted terms and, if notifications are on, a push token and device identifier. Never sold.</li>
     <li><strong>Groups:</strong> private, invite code, up to 10 people. Members see your display name, streak, XP, unit and progress, challenges, penalties and nickname, not your email.</li>
     <li><strong>Reports and blocks:</strong> we store who reported whom, the display name, group name, reason and optional text (up to 500 characters) and receive an email. The reported person is not told who reported them. A block stores the blocked display name.</li>
-    <li><strong>Legal basis (GDPR):</strong> performance of a contract (Art. 6(1)(b)) and legitimate interests (Art. 6(1)(f)): moderation, proof of acceptance of the terms and basic security.</li>
+    <li><strong>Problem reports:</strong> if you use Profile → Report a problem, we store your user ID, the type of problem, your text (up to 1000 characters), the course, the app version, the system (iOS or Android) and the date, and receive an email. You can attach one photo from your gallery: the app only receives the one you choose and removes its metadata, such as location. It is kept in private storage, the email contains a link that expires after 7 days, and the photo is deleted automatically after 30 days, or in the next daily clean-up if you delete your account.</li>
+    <li><strong>Legal basis (GDPR):</strong> performance of a contract (Art. 6(1)(b)) and legitimate interests (Art. 6(1)(f)): moderation, reviewing the problems you report, proof of acceptance of the terms and basic security.</li>
     <li><strong>Providers:</strong> Supabase (under a DPA, server region eu-west-1, Ireland, EU), Resend (emails), Apple (sign-in, push, speech on iOS) and Google (sign-in, Firebase Cloud Messaging push, usually speech on Android). Some data may be processed in the United States, under the safeguards provided by the GDPR that each provider applies.</li>
     <li><strong>Microphone and speech:</strong> optional, only for speaking exercises. Recognition is done by Apple (iOS) or by the device recognition service, usually Google (Android), on the device or on their servers. We store no audio or transcripts.</li>
-    <li><strong>Retention and deletion:</strong> data is kept while the account exists. Delete it in the app (Profile → Delete account) or, without the app, by email from your account address. Reports you filed are kept without your identifier; reports about you are deleted. The email copy of a report is not deleted automatically.</li>
+    <li><strong>Retention and deletion:</strong> data is kept while the account exists. Delete it in the app (Profile → Delete account) or, without the app, by email from your account address. Reports you filed are kept without your identifier; reports about you are deleted. Problems you reported are kept without your identifier. The email copy of a report is not deleted automatically.</li>
     <li><strong>Your rights:</strong> access, rectification, erasure, restriction, portability and objection by email, and complaint to a supervisory authority.</li>
     <li><strong>Contact:</strong> <a href={`mailto:${email}`}>{email}</a>.</li>
   </ul>
